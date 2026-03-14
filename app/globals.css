@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #334155;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --font-sans: var(--font-dm-sans);
+}
+
+.dark {
+  --background: #0c1222;
+  --foreground: #c8d6e5;
+  --surface: #1a2540;
+  --border: #263554;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #263554 transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: #263554;
+  border-radius: 2px;
+}
+
+/* Prose overrides for dark mode */
+.prose {
+  color: inherit;
+}
+
+.prose :where(p):not(:where([class~="not-prose"] *)) {
+  color: inherit;
+}
